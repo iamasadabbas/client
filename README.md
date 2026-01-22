@@ -27,22 +27,17 @@ A modern React TypeScript application for managing projects, tasks, tickets, and
 
 ## Installation
 
-1. Navigate to the client directory:
-   ```bash
-   cd client
-   ```
-
-2. Install dependencies:
+1. Install dependencies:
    ```bash
    npm install
    ```
 
-3. Create a `.env` file (or copy from `.env.example`):
+2. Create a `.env` file (or copy from `.env.example`):
    ```env
    VITE_API_BASE_URL=http://localhost:5000/api
    ```
 
-4. Start the development server:
+3. Start the development server:
    ```bash
    npm run dev
    ```
