@@ -28,8 +28,10 @@ api.interceptors.request.use(
 api.interceptors.response.use(
   (response) => response,
   (error: AxiosError<ApiResponse<null>>) => {
-    if (error.response?.status === 401) {
-      // Unauthorized - clear token and redirect to login
+    // A failed login also returns 401; let the login page show that error
+    const isLoginRequest = error.config?.url === '/auth/login';
+    if (error.response?.status === 401 && !isLoginRequest) {
+      // Session is missing or expired - clear the token and go to login
       tokenStorage.remove();
       window.location.href = '/login';
     }

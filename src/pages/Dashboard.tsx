@@ -3,7 +3,6 @@ import { Box, Typography, Grid, Card, CardContent, CircularProgress, Alert } fro
 import { useAuthStore } from '../store/authStore';
 import { analyticsService } from '../services/analyticsService';
 import { taskService } from '../services/taskService';
-import { projectService } from '../services/projectService';
 import { USER_ROLES } from '../constants';
 
 const Dashboard: React.FC = () => {
@@ -21,13 +20,7 @@ const Dashboard: React.FC = () => {
     enabled: !!user,
   });
 
-  const { data: projectsData, isLoading: projectsLoading } = useQuery({
-    queryKey: ['my-projects'],
-    queryFn: () => projectService.getProjects(),
-    enabled: !!user,
-  });
-
-  if (tasksLoading || projectsLoading) {
+  if (tasksLoading) {
     return (
       <Box display="flex" justifyContent="center" alignItems="center" minHeight="400px">
         <CircularProgress />

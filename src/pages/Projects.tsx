@@ -24,7 +24,7 @@ import {
 import { Add as AddIcon, Edit as EditIcon, Delete as DeleteIcon } from '@mui/icons-material';
 import { useAuthStore } from '../store/authStore';
 import { projectService } from '../services/projectService';
-import { PROJECT_STATUS, STATUS_COLORS, USER_ROLES } from '../constants';
+import { STATUS_COLORS, USER_ROLES } from '../constants';
 import { Project } from '../types';
 
 const Projects: React.FC = () => {

@@ -14,8 +14,7 @@ const Layout: React.FC = () => {
           flexGrow: 1,
           p: 3,
           marginTop: '64px',
-          marginLeft: '240px',
-          width: 'calc(100% - 240px)',
+          minWidth: 0,
         }}
       >
         <Outlet />

@@ -19,7 +19,7 @@ import Profile from './pages/Profile';
 import LoadingSpinner from './components/shared/LoadingSpinner';
 
 function App() {
-  const { isAuthenticated, fetchUser, isLoading } = useAuthStore();
+  const { isAuthenticated, user, fetchUser } = useAuthStore();
 
   useEffect(() => {
     if (isAuthenticated) {
@@ -29,7 +29,9 @@ function App() {
     }
   }, [isAuthenticated, fetchUser]);
 
-  if (isLoading) {
+  // After a page refresh there is a token but no user yet. Wait for the user, so
+  // role-protected pages do not redirect before the role is known.
+  if (isAuthenticated && !user) {
     return <LoadingSpinner />;
   }
 

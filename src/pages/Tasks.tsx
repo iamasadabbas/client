@@ -19,7 +19,6 @@ import {
   DialogActions,
   TextField,
   CircularProgress,
-  Alert,
   Select,
   MenuItem,
   FormControl,
@@ -42,7 +41,7 @@ const Tasks: React.FC = () => {
   const [description, setDescription] = useState('');
   const [projectId, setProjectId] = useState('');
   const [assignedTo, setAssignedTo] = useState('');
-  const [priority, setPriority] = useState('medium');
+  const [priority, setPriority] = useState<Task['priority']>('medium');
   const [dueDate, setDueDate] = useState('');
 
   const { data: tasks, isLoading: tasksLoading } = useQuery({
@@ -116,7 +115,7 @@ const Tasks: React.FC = () => {
       setProjectId(pid);
       setAssignedTo(aid);
       setPriority(task.priority);
-      setDueDate(task.dueDate || '');
+      setDueDate(task.dueDate?.slice(0, 10) || '');
     } else {
       resetForm();
     }
@@ -132,7 +131,7 @@ const Tasks: React.FC = () => {
     if (editingTask) {
       updateMutation.mutate({
         id: editingTask.id,
-        data: { title, description, priority, dueDate: dueDate || undefined },
+        data: { title, description, assignedTo, priority, dueDate: dueDate || undefined },
       });
     } else {
       // Validate required fields for new task
@@ -144,14 +143,6 @@ const Tasks: React.FC = () => {
         alert('Please enter a task title');
         return;
       }
-      // Debug: Log the values being sent
-      console.log('Creating task with:', {
-        title: title.trim(),
-        projectId,
-        assignedTo,
-        priority,
-      });
-      
       // Ensure we're sending IDs, not names
       if (!projectId || projectId.length !== 24) {
         alert('Invalid project ID. Please select a project again.');
@@ -297,12 +288,7 @@ const Tasks: React.FC = () => {
                 </Typography>
                 <select
                   value={projectId}
-                  onChange={(e) => {
-                    const selectedValue = e.target.value;
-                    console.log('Project selected - value:', selectedValue);
-                    console.log('Available projects:', projects?.data);
-                    setProjectId(selectedValue);
-                  }}
+                  onChange={(e) => setProjectId(e.target.value)}
                   disabled={!!editingTask}
                   style={{
                     width: '100%',
@@ -315,26 +301,11 @@ const Tasks: React.FC = () => {
                   }}
                 >
                   <option value="">Select a project</option>
-                  {projects?.data && projects.data.length > 0 && projects.data.map((project) => {
-                    // Handle both id and _id from API
-                    const projectIdValue = project.id || project._id || '';
-                    const projectTitle = project.title || '';
-                    console.log('Rendering project option:', { 
-                      id: projectIdValue, 
-                      _id: project._id,
-                      title: projectTitle,
-                      fullProject: project 
-                    });
-                    if (!projectIdValue) {
-                      console.error('Project missing ID:', project);
-                      return null;
-                    }
-                    return (
-                      <option key={projectIdValue} value={String(projectIdValue)}>
-                        {projectTitle}
-                      </option>
-                    );
-                  })}
+                  {projects?.data?.map((project) => (
+                    <option key={project.id} value={project.id}>
+                      {project.title}
+                    </option>
+                  ))}
                 </select>
               </Box>
               <Box sx={{ mb: 2 }}>
@@ -343,12 +314,7 @@ const Tasks: React.FC = () => {
                 </Typography>
                 <select
                   value={assignedTo}
-                  onChange={(e) => {
-                    const selectedValue = e.target.value;
-                    console.log('User selected - value:', selectedValue);
-                    console.log('Available users:', users?.data);
-                    setAssignedTo(selectedValue);
-                  }}
+                  onChange={(e) => setAssignedTo(e.target.value)}
                   style={{
                     width: '100%',
                     padding: '10px',
@@ -360,33 +326,18 @@ const Tasks: React.FC = () => {
                   }}
                 >
                   <option value="">Select a user</option>
-                  {users?.data && users.data.length > 0 && users.data.map((u) => {
-                    // Handle both id and _id from API
-                    const userIdValue = u.id || u._id || '';
-                    const userName = u.name || '';
-                    console.log('Rendering user option:', { 
-                      id: userIdValue, 
-                      _id: u._id,
-                      name: userName,
-                      fullUser: u 
-                    });
-                    if (!userIdValue) {
-                      console.error('User missing ID:', u);
-                      return null;
-                    }
-                    return (
-                      <option key={userIdValue} value={String(userIdValue)}>
-                        {userName}
-                      </option>
-                    );
-                  })}
+                  {users?.data?.map((u) => (
+                    <option key={u.id} value={u.id}>
+                      {u.name}
+                    </option>
+                  ))}
                 </select>
               </Box>
             </>
           )}
           <FormControl fullWidth margin="dense" sx={{ mb: 2 }}>
             <InputLabel>Priority</InputLabel>
-            <Select value={priority} onChange={(e) => setPriority(e.target.value)} label="Priority">
+            <Select value={priority} onChange={(e) => setPriority(e.target.value as Task['priority'])} label="Priority">
               <MenuItem value={TASK_PRIORITY.LOW}>Low</MenuItem>
               <MenuItem value={TASK_PRIORITY.MEDIUM}>Medium</MenuItem>
               <MenuItem value={TASK_PRIORITY.HIGH}>High</MenuItem>
