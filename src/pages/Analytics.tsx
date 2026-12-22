@@ -37,7 +37,7 @@ const Analytics: React.FC = () => {
     enabled: user?.role === USER_ROLES.ADMIN,
   });
 
-  const { data: ticketAnalytics, isLoading: ticketLoading } = useQuery({
+  const { data: ticketAnalytics } = useQuery({
     queryKey: ['analytics-tickets'],
     queryFn: () => analyticsService.getTicketAnalytics(),
     enabled: user?.role === USER_ROLES.ADMIN || user?.role === USER_ROLES.MODERATOR,
@@ -92,7 +92,7 @@ const Analytics: React.FC = () => {
                       fill="#8884d8"
                       dataKey="value"
                     >
-                      {projectData.map((entry, index) => (
+                      {projectData.map((_, index) => (
                         <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
                       ))}
                     </Pie>

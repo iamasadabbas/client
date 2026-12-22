@@ -28,7 +28,7 @@ import {
 import { Edit as EditIcon, Delete as DeleteIcon } from '@mui/icons-material';
 import { userService } from '../services/userService';
 import { USER_ROLES } from '../constants';
-import { User } from '../types';
+import { User, UserRole } from '../types';
 
 const Users: React.FC = () => {
   const queryClient = useQueryClient();
@@ -36,7 +36,7 @@ const Users: React.FC = () => {
   const [editingUser, setEditingUser] = useState<User | null>(null);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
-  const [role, setRole] = useState('user');
+  const [role, setRole] = useState<UserRole>('user');
 
   const { data, isLoading, error } = useQuery({
     queryKey: ['users'],
@@ -166,7 +166,7 @@ const Users: React.FC = () => {
           />
           <FormControl fullWidth margin="dense">
             <InputLabel>Role</InputLabel>
-            <Select value={role} onChange={(e) => setRole(e.target.value)} label="Role">
+            <Select value={role} onChange={(e) => setRole(e.target.value as UserRole)} label="Role">
               <MenuItem value={USER_ROLES.USER}>User</MenuItem>
               <MenuItem value={USER_ROLES.MODERATOR}>Moderator</MenuItem>
               <MenuItem value={USER_ROLES.ADMIN}>Admin</MenuItem>

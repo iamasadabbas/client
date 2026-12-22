@@ -9,16 +9,14 @@ import {
   Box,
   Alert,
   CircularProgress,
-  MenuItem,
 } from '@mui/material';
 import { useAuthStore } from '../store/authStore';
-import { ROUTES, USER_ROLES } from '../constants';
+import { ROUTES } from '../constants';
 
 const Register: React.FC = () => {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [role, setRole] = useState('user');
   const [error, setError] = useState('');
   const { register, isLoading } = useAuthStore();
   const navigate = useNavigate();
@@ -33,7 +31,7 @@ const Register: React.FC = () => {
     }
 
     try {
-      await register({ name, email, password, role });
+      await register({ name, email, password });
       navigate(ROUTES.DASHBOARD);
     } catch (err: any) {
       setError(err.response?.data?.error || 'Registration failed. Please try again.');
@@ -95,18 +93,6 @@ const Register: React.FC = () => {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
             />
-            <TextField
-              margin="normal"
-              fullWidth
-              select
-              label="Role"
-              value={role}
-              onChange={(e) => setRole(e.target.value)}
-            >
-              <MenuItem value={USER_ROLES.USER}>User</MenuItem>
-              <MenuItem value={USER_ROLES.MODERATOR}>Moderator</MenuItem>
-              <MenuItem value={USER_ROLES.ADMIN}>Admin</MenuItem>
-            </TextField>
             <Button
               type="submit"
               fullWidth

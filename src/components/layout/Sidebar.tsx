@@ -1,7 +1,8 @@
-import { Drawer, List, ListItem, ListItemButton, ListItemIcon, ListItemText, Divider } from '@mui/material';
+import { Drawer, List, ListItem, ListItemButton, ListItemIcon, ListItemText } from '@mui/material';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useAuthStore } from '../../store/authStore';
 import { ROUTES, USER_ROLES } from '../../constants';
+import { UserRole } from '../../types';
 import DashboardIcon from '@mui/icons-material/Dashboard';
 import FolderIcon from '@mui/icons-material/Folder';
 import AssignmentIcon from '@mui/icons-material/Assignment';
@@ -17,7 +18,7 @@ const Sidebar: React.FC = () => {
   const location = useLocation();
   const { user } = useAuthStore();
 
-  const menuItems = [
+  const menuItems: { text: string; icon: JSX.Element; path: string; roles: UserRole[] }[] = [
     { text: 'Dashboard', icon: <DashboardIcon />, path: ROUTES.DASHBOARD, roles: [USER_ROLES.ADMIN, USER_ROLES.MODERATOR, USER_ROLES.USER] },
     { text: 'Projects', icon: <FolderIcon />, path: ROUTES.PROJECTS, roles: [USER_ROLES.ADMIN, USER_ROLES.MODERATOR, USER_ROLES.USER] },
     { text: 'Tasks', icon: <AssignmentIcon />, path: ROUTES.TASKS, roles: [USER_ROLES.ADMIN, USER_ROLES.MODERATOR, USER_ROLES.USER] },

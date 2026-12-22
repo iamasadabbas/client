@@ -18,7 +18,6 @@ import {
   DialogActions,
   TextField,
   CircularProgress,
-  Alert,
   IconButton,
 } from '@mui/material';
 import { Check as CheckIcon, Close as CloseIcon, Add as AddIcon } from '@mui/icons-material';
@@ -26,7 +25,6 @@ import { useAuthStore } from '../store/authStore';
 import { ticketService } from '../services/ticketService';
 import { taskService } from '../services/taskService';
 import { STATUS_COLORS, USER_ROLES } from '../constants';
-import { Ticket } from '../types';
 
 const Tickets: React.FC = () => {
   const { user } = useAuthStore();
